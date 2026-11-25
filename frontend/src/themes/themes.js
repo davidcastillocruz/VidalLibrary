@@ -27,8 +27,12 @@ export function getInitialTheme() {
 }
 
 // <html data-theme="dark"> turns on the variables of themes.css,
-// color-scheme does the same for the browser's own parts (scrollbars, inputs...)
+// color-scheme does the same for the browser's own parts (scrollbars, inputs...), and the bar of a phone's browser
+// takes the ground of the theme
 export function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   document.documentElement.style.colorScheme = theme;
+  const ground = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  if (!ground) return;
+  for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.setAttribute('content', ground);
 }

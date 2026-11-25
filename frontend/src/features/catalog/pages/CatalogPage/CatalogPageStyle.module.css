@@ -1,0 +1,235 @@
+.page {
+  display: grid;
+  gap: 28px;
+}
+
+/* The welcome straight on the page, as the first version had it: the title and one line */
+.intro {
+  display: grid;
+  gap: 8px;
+}
+
+
+.title {
+  font-size: clamp(30px, 4vw, 40px);
+}
+
+.lead {
+  font-size: 17.5px;
+  color: var(--muted);
+  max-width: 56ch;
+}
+
+/* The kinds as plain tabs on a line: the open one underlined in the accent */
+.tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 14px;
+  border: none;
+  background: none;
+  font: 500 15px/1 var(--font-display);
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--dur-hover) ease, transform var(--dur-press) var(--ease-out);
+}
+
+.tab:active {
+  transform: scale(0.97);
+}
+
+.tab svg {
+  width: 18px;
+  height: 18px;
+}
+
+.tab[aria-selected='true'] {
+  color: var(--heading);
+  font-weight: 600;
+}
+
+.tab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tab:hover:not([aria-selected='true']) {
+    color: var(--heading);
+  }
+}
+
+/* The filters of the catalog in pills, like its search, as the first version had them */
+.filters select {
+  padding: 0 40px 0 18px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-full);
+}
+
+.filters svg:last-child {
+  right: 16px;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 18px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  background: var(--input-bg);
+  color: var(--muted);
+  transition: border-color var(--dur-hover) ease, box-shadow var(--dur-hover) ease;
+}
+
+.search:focus-within {
+  border-color: var(--accent-text);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  outline: none;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.search input::placeholder {
+  color: var(--placeholder);
+}
+
+/* How many works there are, as a chip like the first version */
+.count {
+  justify-self: start;
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  font: 600 13px/1.4 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  margin-bottom: -8px;
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 24px;
+  transition: opacity var(--dur-hover) ease;
+}
+
+.grid[aria-busy='true'] {
+  opacity: 0.6;
+}
+
+.loadingCard {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.empty {
+  padding: 56px 24px;
+  text-align: center;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+
+.empty h2 {
+  font-size: 22px;
+}
+
+.empty p {
+  color: var(--muted);
+  max-width: 46ch;
+}
+
+@media (max-width: 860px) {
+  .filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .search {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  /* The four kinds on two rows: a row that scrolls sideways hides the last one */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    overflow: visible;
+    border-bottom: none;
+  }
+
+  /* Each tab keeps its own line, so the bar of the open one sits under it on either row */
+  .tab {
+    justify-content: center;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Pressed, the tab darkens instead of shrinking: shrinking would break the line under it */
+  .tab:active {
+    transform: none;
+    background: var(--hover);
+  }
+
+  .filters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .filters > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 16px;
+  }
+}
+
+/* On a touch screen every control is at least 44px tall: a finger isn't a pointer. 16px, so iOS doesn't zoom in on it */
+@media (pointer: coarse) {
+  .search {
+    height: 44px;
+  }
+
+  .search input {
+    font-size: 16px;
+  }
+}

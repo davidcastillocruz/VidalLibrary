@@ -1,0 +1,181 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--raised) 82%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.inner {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 var(--page-gutter);
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.brand {
+  font: 700 22px/1 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--heading);
+  text-decoration: none;
+  flex: none;
+}
+
+/* The second half of the name, light, as the first version of the library wrote it */
+.light {
+  font-weight: 400;
+  color: var(--accent-text);
+}
+
+.nav {
+  display: flex;
+  gap: 2px;
+  min-width: 0;
+  align-self: stretch;
+}
+
+/* The sections, the open one with a bar of the accent under it */
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font: 500 15px/1 var(--font-display);
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--dur-hover) ease;
+}
+
+.active {
+  color: var(--heading);
+}
+
+.active::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: -1px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    color: var(--heading);
+  }
+}
+
+.session {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* The language and the theme, apart from the session by a thin line */
+.prefs {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-right: 10px;
+  margin-right: -20px;
+  border-right: 1px solid var(--border);
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 14px/1 var(--font-display);
+  color: var(--muted);
+  max-width: 200px;
+}
+
+.whoName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Up to 1080px the name of the user hides and the sections scroll sideways if they don't fit: past it the brand, the
+   sections, the language, the theme and a librarian's name fit in one row */
+@media (max-width: 1080px) {
+  .who {
+    display: none;
+  }
+
+  /* The sections take the room left and fade out at its right edge when they go on past it (FADE in SiteHeader.jsx).
+     A room as wide as the fade after the last one lets any link, open or reached with the keyboard, scroll clear of
+     it. Inside a scrolling box the bar of the open one and the focus ring are drawn within the link, or it cuts them */
+  .nav {
+    flex: 1;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    scroll-padding-inline: 0 24px;
+    padding-inline-end: 24px;
+    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+  }
+
+  .link {
+    padding: 0 10px;
+  }
+
+  .active::after {
+    left: 10px;
+    right: 10px;
+    bottom: 0;
+  }
+
+  .link:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+/* On a phone two rows: the name with the language and the theme, then the sections (scrolling sideways if they don't
+   fit) with the session at their right */
+@media (max-width: 760px) {
+  .inner {
+    flex-wrap: wrap;
+    gap: 0 12px;
+    padding-top: 10px;
+  }
+
+  /* The break between the two rows: a line as wide as the header after the language and the theme */
+  .inner::after {
+    content: '';
+    order: 2;
+    flex: 0 0 100%;
+  }
+
+  .brand {
+    flex: 1;
+    order: 1;
+  }
+
+  .prefs {
+    order: 2;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .nav {
+    order: 3;
+    min-width: 50%;
+    margin-left: -10px;
+    height: 44px;
+  }
+
+  .session {
+    order: 4;
+  }
+}

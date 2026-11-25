@@ -29,8 +29,14 @@ function renderTheme() {
 
 const html = document.documentElement;
 
-// A failed expect never reaches the end of its test: the spies are restored here
-afterEach(() => vi.restoreAllMocks());
+// What a test adds to <head>, removed after it
+const added = [];
+
+// A failed expect never reaches the end of its test: the spies are restored and what was added is removed here
+afterEach(() => {
+  vi.restoreAllMocks();
+  for (const element of added.splice(0)) element.remove();
+});
 
 describe('theme detection', () => {
   test('without a cookie it follows the system', () => {
@@ -55,6 +61,20 @@ describe('theme detection', () => {
     applyTheme('dark');
     expect(html.dataset.theme).toBe('dark');
     expect(html.style.colorScheme).toBe('dark');
+  });
+
+  // jsdom doesn't load themes.css: a ground for each theme is set here, so only the theme just applied gives its color
+  test('applyTheme paints the bar of the browser with the ground of the new theme', () => {
+    for (const media of ['(prefers-color-scheme: light)', '(prefers-color-scheme: dark)']) {
+      added.push(document.head.appendChild(Object.assign(document.createElement('meta'), { name: 'theme-color', media })));
+    }
+    added.push(document.head.appendChild(Object.assign(document.createElement('style'), {
+      textContent: "[data-theme='light'] { --bg: #faf8f5 } [data-theme='dark'] { --bg: #141311 }",
+    })));
+    applyTheme('light');
+    applyTheme('dark');
+    expect(added[0].getAttribute('content')).toBe('#141311');
+    expect(added[1].getAttribute('content')).toBe('#141311');
   });
 });
 
